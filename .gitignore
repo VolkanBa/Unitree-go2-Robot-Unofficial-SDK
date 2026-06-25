@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# ROS2 build artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+*.log
+
+# Generated data (large binary files — not for version control)
+LidarDaten/
+Videodaten/
+Scandaten/
+tts_cache/
+*.ply
+*.mp4
+*.bag
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Editor artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db

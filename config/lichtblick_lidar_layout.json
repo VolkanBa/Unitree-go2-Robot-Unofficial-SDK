@@ -1,0 +1,103 @@
+{
+  "configById": {
+    "3d-panel-lidar": {
+      "followTf": "base_link",
+      "scene": {
+        "transforms": {
+          "editable": true,
+          "showLabel": false,
+          "axisScale": 0
+        },
+        "ignoreColladaUpAxis": false,
+        "meshUpAxis": "Z_UP",
+        "renderStats": false,
+        "backgroundColor": "#0d0d1a"
+      },
+      "cameraState": {
+        "perspective": true,
+        "distance": 3.0,
+        "phi": 55,
+        "thetaOffset": 45,
+        "targetOffset": [0, 0, 0],
+        "target": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "fovy": 50,
+        "near": 0.01,
+        "far": 5000
+      },
+      "topics": {
+        "/lidar/coloured": {
+          "visible": true,
+          "pointSize": 5,
+          "pointShape": "square",
+          "decayTime": 0,
+          "colorMode": "rgb",
+          "colorField": "rgb",
+          "flatColor": "#ffffff",
+          "rgbByteOrder": "rgba",
+          "minValue": 0,
+          "maxValue": 1
+        },
+        "/point_cloud2": {
+          "visible": false
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "color": "#336633",
+          "size": 30,
+          "divisions": 30,
+          "lineWidth": 1
+        },
+        "urdf-robot": {
+          "visible": true,
+          "frameId": "base_link",
+          "opacity": 0.9,
+          "source": {
+            "type": "topic",
+            "topic": "/robot_description"
+          },
+          "type": "urdf"
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26
+      },
+      "transforms": {
+        "frame:map": { "visible": false },
+        "frame:odom": { "visible": false },
+        "frame:base_link": { "visible": false },
+        "frame:lidar_link": { "visible": false }
+      },
+      "imageMode": {}
+    }
+  },
+  "globalVariables": {},
+  "layout": {
+    "direction": "column",
+    "first": {
+      "direction": "row",
+      "first": "3D!3d-panel-lidar",
+      "second": {
+        "direction": "column",
+        "first": "Plot!plot-imu",
+        "second": "Image!image-panel",
+        "splitPercentage": 50
+      },
+      "splitPercentage": 70
+    },
+    "second": "RosOut!log-panel",
+    "splitPercentage": 82
+  },
+  "playbackConfig": {
+    "speed": 1
+  },
+  "userNodes": {}
+}
